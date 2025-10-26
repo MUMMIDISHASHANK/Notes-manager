@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Export Notes{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='export_note.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="export-notes-container">
+  <h3>Export Notes</h3>
+
+  {% if message %}
+    <div class="{{ message_type }}">{{ message }}</div>
+  {% endif %}
+
+  <form action="{{ url_for('export_notes') }}" method="post">
+    <div class="form-group">
+      <label for="format">Choose export format</label>
+      <select name="format" id="format" required>
+        <option value="">Select format</option>
+        <option value="csv">CSV</option>
+        <option value="xlsx">Excel</option>
+        <option value="pdf">PDF</option>
+        <option value="docx">Word</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="exclude_notes">select multiple</label>
+      <select name="exclude_notes" id="exclude_notes" multiple>
+        {% for note in notes %}
+          <option value="{{ note.NOTES_ID }}">{{ note.TITLE }}</option>
+        {% endfor %}
+      </select>
+      <small style="color:#555;">(Selected notes will not be included in export)</small>
+    </div>
+
+    <button type="submit">📥 Download</button>
+  </form>
+</div>
+{% endblock %}
